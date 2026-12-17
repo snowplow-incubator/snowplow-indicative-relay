@@ -9,12 +9,12 @@ jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
-      - uses: coursier/cache-action@v3
+      - uses: coursier/cache-action@6f57aca69846170cd0232a92675960e270ad676d # v3
 
       - name: Set up JDK
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@0f62d2ad8407a414cddd4790bed06fd9ebda0f56 # v1.4.5
         with:
           java-version: 8
 
@@ -47,7 +47,7 @@ jobs:
           echo "::set-output name=dest_dir::$DEST_DIR"
 
       - name: Deploy to eu-west-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -59,7 +59,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to us-east-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -71,7 +71,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to us-west-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -83,7 +83,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to us-west-2
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -95,7 +95,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to sa-east-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -107,7 +107,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to eu-central-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -119,7 +119,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ap-southeast-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -131,7 +131,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ap-southeast-2
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -143,7 +143,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ap-northeast-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -155,7 +155,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ap-south-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -167,7 +167,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to us-east-2
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -179,7 +179,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ca-central-1
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -191,7 +191,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to eu-west-2
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
@@ -203,7 +203,7 @@ jobs:
           DEST_DIR: ${{ steps.vars.outputs.dest_dir }}
 
       - name: Deploy to ap-northeast-2
-        uses: jakejarvis/s3-sync-action@master
+        uses: jakejarvis/s3-sync-action@7ed8b112447abb09f1da74f3466e4194fc7a6311 # master
         with:
           args: --acl public-read --follow-symlinks
         env:
